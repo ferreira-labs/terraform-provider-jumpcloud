@@ -1,0 +1,10 @@
+# Delivered once by shr-foundation; this repository owns it afterwards.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

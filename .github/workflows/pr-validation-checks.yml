@@ -1,0 +1,17 @@
+# Managed by shr-foundation. Do not edit here: the next sync overwrites local edits.
+name: Pull Request Validation Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  pr-validation:
+    uses: ferreira-labs/shr-foundation/.github/workflows/pr-validation.yml@main

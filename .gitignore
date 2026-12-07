@@ -1,15 +1,44 @@
+# >>> shr-foundation (managed: edits between these markers are overwritten)
+# base
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+tmp/
+.cache/
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+known_hosts
+dist/
+build/
+coverage/
+# golang
+*.test
+*.out
+vendor/
+# terraform-provider
+docs/.terraform/
+*.tfstate
+.terraform/
+# <<< shr-foundation (repository entries go below this line and are kept)
+
 # Binários e arquivos temporários do Go
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
-*.test
-*.out
 /vendor/
-
 # Arquivos temporários e de build Terraform
-.terraform/
 terraform.tfstate
 terraform.tfstate.backup
 *.tfvars
@@ -17,40 +46,21 @@ terraform.tfstate.backup
 terraform.rc
 *.tfplan
 crash.log
-
 # Arquivos de log
-*.log
-
 # Binários do provider
 terraform-provider-jumpcloud
 terraform-provider-jumpcloud_*
-
 # Arquivos do GoReleaser
-dist/
-
 # Arquivos temporários do sistema
-.DS_Store
-Thumbs.db
-
 # Arquivos de IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
 # Arquivos de coverage
 coverage.* 
-
 # Exclude dependencies
 node_modules
-
 # Exclude secrets
-.env
-
 # Exclude build artifacts
 out
 build
-
 # Exclude Debug Environment Variables
 debug.env
 examples/development-tests/*
