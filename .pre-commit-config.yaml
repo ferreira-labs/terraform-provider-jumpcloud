@@ -1,4 +1,5 @@
 # Managed by shr-foundation. Change the source there: the next sync overwrites local edits.
+---
 default_install_hook_types:
   - pre-commit
 repos:
@@ -36,6 +37,7 @@ repos:
     rev: v0.17.2
     hooks:
       - id: markdownlint-cli2
+        exclude: ^CHANGELOG\.md$
   - repo: local
     hooks:
       - id: no-em-dash
