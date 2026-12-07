@@ -1,7 +1,8 @@
 """Check the relative links of the Markdown files of the repository.
 
 Fails when a relative link points to a missing file, or to a heading the target Markdown file does not have.
-Links with a scheme (https:, mailto:) and links inside code blocks are not checked. CHANGELOG.md is skipped.
+Headings and HTML anchors (<a name>, <a id>) are both valid targets. Links with a scheme (https:, mailto:) and
+links inside code blocks are not checked. CHANGELOG.md is skipped.
 Managed by shr-foundation. Run it as `python3 scripts/check-links.py [repository root]`.
 """
 
@@ -13,6 +14,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*)$")
+HTML_ANCHOR = re.compile(r"<a\s+(?:name|id)=\"([^\"]+)\"")
 
 
 def files():
@@ -40,8 +42,10 @@ def headings(path):
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("```"):
             fenced = not fenced
-        elif not fenced and (m := HEADING.match(line)):
-            found.add(anchor(m.group(1)))
+        elif not fenced:
+            if m := HEADING.match(line):
+                found.add(anchor(m.group(1)))
+            found.update(HTML_ANCHOR.findall(line))  # <a name="..."> anchors, as terraform-docs writes them
     return found
 
 
@@ -58,6 +62,7 @@ def main():
                 if re.match(r"^[a-z]+:", target):
                     continue
                 part, _, frag = target.partition("#")
+                frag = frag.replace("\\_", "_")  # Markdown escapes in the fragment (terraform-docs: #input\_name)
                 dest = (path.parent / part).resolve() if part else path
                 where = f"{path.relative_to(ROOT)}:{no}"
                 if not dest.exists():
