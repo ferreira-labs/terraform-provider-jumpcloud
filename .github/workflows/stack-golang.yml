@@ -1,0 +1,18 @@
+# Managed by shr-foundation. Do not edit here: the next sync overwrites local edits.
+name: Stack Go
+
+on:
+  pull_request:
+    paths: ["**/*.go", "go.mod", "go.sum", ".golangci.yml", ".tool-versions", "Makefile"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stack:
+    uses: ferreira-labs/shr-foundation/.github/workflows/stack-golang.yml@main

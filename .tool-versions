@@ -1,0 +1,5 @@
+# Managed by shr-foundation. Change the source there: the next sync overwrites local edits.
+go latest
+golangci-lint latest
+goreleaser latest
+opentofu latest
