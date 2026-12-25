@@ -35,7 +35,7 @@ build:: ## Build every stack (stacks add their own)
 check:: lint links test ## Everything the pull request checks run
 
 # ---- golang ----------------------------------------------------------------
-.PHONY: go-download go-fmt go-vet go-lint go-test go-integration go-build go-vuln
+.PHONY: go-download go-fmt go-vet go-lint go-dupl go-test go-integration go-build go-vuln
 setup:: go-download
 
 go-download: ## Go: download the modules
@@ -49,6 +49,9 @@ go-vet: ## Go: go vet
 
 go-lint: ## Go: golangci-lint, gosec included (also a pre-commit hook)
 	golangci-lint run ./...
+
+go-dupl: ## Go: duplicated code, tests included (also a pre-commit hook)
+	golangci-lint run --enable-only dupl ./...
 
 go-test: ## Go: unit tests with the race detector
 	go test -race ./...

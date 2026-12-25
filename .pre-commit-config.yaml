@@ -65,3 +65,10 @@ repos:
         pass_filenames: false
         types:
           - go
+      - id: dupl
+        name: dupl
+        entry: golangci-lint run --enable-only dupl ./...
+        language: system
+        pass_filenames: false
+        types:
+          - go
