@@ -15,3 +15,4 @@ permissions:
 jobs:
   pr-validation:
     uses: ferreira-labs/shr-foundation/.github/workflows/pr-validation.yml@main
+    secrets: inherit

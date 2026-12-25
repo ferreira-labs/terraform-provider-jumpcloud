@@ -16,3 +16,4 @@ concurrency:
 jobs:
   stack:
     uses: ferreira-labs/shr-foundation/.github/workflows/stack-golang.yml@main
+    secrets: inherit

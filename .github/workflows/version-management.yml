@@ -16,6 +16,8 @@ concurrency:
 jobs:
   release:
     uses: ferreira-labs/shr-foundation/.github/workflows/terraform-provider-release.yml@main
+    # The organization signing key, shared by the providers; a repository secret is used only without it.
     secrets:
-      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+      GPG_PRIVATE_KEY: ${{ secrets.TERRAFORM_PROVIDERS_GPG_PRIVATE_KEY || secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.TERRAFORM_PROVIDERS_GPG_PASSPHRASE || secrets.GPG_PASSPHRASE }}
+      PROVIDENCE_EYE_PRIVATE_KEY: ${{ secrets.PROVIDENCE_EYE_PRIVATE_KEY }}
