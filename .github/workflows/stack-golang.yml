@@ -15,5 +15,6 @@ concurrency:
 
 jobs:
   stack:
-    uses: ferreira-labs/shr-foundation/.github/workflows/stack-golang.yml@main
-    secrets: inherit
+    uses: ferreira-labs/shr-foundation/.github/workflows/stack-golang.yml@471248003ddda008d7e1566191a1e168c2a17af8c187cd7584cbe06ad2939c53 # v0.11.1
+    secrets:
+      PROVIDENCE_EYE_PRIVATE_KEY: ${{ secrets.PROVIDENCE_EYE_PRIVATE_KEY }}
