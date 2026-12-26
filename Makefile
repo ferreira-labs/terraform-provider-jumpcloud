@@ -35,6 +35,9 @@ build:: ## Build every stack (stacks add their own)
 check:: lint links test ## Everything the pull request checks run
 
 # ---- golang ----------------------------------------------------------------
+# Pinned so that a check gives the same answer on every run; bump it with the Go toolchain.
+GOVULNCHECK_VERSION ?= v1.11.0
+
 .PHONY: go-download go-fmt go-vet go-lint go-dupl go-test go-integration go-build go-vuln
 setup:: go-download
 
@@ -63,7 +66,7 @@ go-build: ## Go: build every package
 	go build ./...
 
 go-vuln: ## Go: known vulnerabilities reachable from the code
-	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+	go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
 test:: go-test go-integration
 build:: go-build
